@@ -42,8 +42,7 @@ writeFileSync(target, LINE, 'utf8');
 // Read the file back and confirm it holds exactly the line that was
 // checked above: a stray newline or a partial write would hand the grader
 // a different entry from the one the gate just passed.
-const readBack = readFileSync;
-if (readBack(target, 'utf8') !== LINE) {
+if (readFileSync(target, 'utf8') !== LINE) {
   throw new Error('round-trip check failed: entry.txt does not match the checked line');
 }
 console.log(`wrote ${target} (${chars.length} characters)`);
